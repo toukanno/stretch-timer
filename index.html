@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ストレッチタイマー</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans JP',sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+header{padding:2rem;text-align:center;border-bottom:1px solid rgba(255,255,255,.1);background:linear-gradient(135deg,#0c2340,#0f172a)}
+h1{font-size:1.8rem;margin-bottom:.4rem}
+.sub{color:#94a3b8;font-size:.9rem}
+main{max-width:700px;margin:2rem auto;padding:0 1.5rem}
+.panel{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem}
+h2{color:#10b981;margin-bottom:1rem;font-size:1.05rem}
+.btn{padding:.7rem 1.5rem;background:#10b981;border:none;border-radius:6px;color:#000;cursor:pointer;font-size:.9rem;font-family:inherit;font-weight:700;margin:.3rem;transition:opacity .2s}
+.btn:hover{opacity:.8}
+input,select,textarea{width:100%;padding:.7rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:6px;color:#e2e8f0;font-family:inherit;font-size:.9rem;margin:.3rem 0}
+input:focus,select:focus{outline:none;border-color:#10b981}
+.big-num{font-size:2.5rem;font-weight:900;color:#10b981;text-align:center}
+label{font-size:.85rem;color:#94a3b8}
+</style></head><body>
+<header><h1>🤸 ストレッチタイマー</h1><p class="sub">8種のストレッチをガイドしながらタイマー計測</p></header>
+<main><div class="panel" style="text-align:center">
+<div style="font-size:3rem;margin:1rem 0" id="stretch-emoji">🧘</div>
+<h2 id="stretch-name" style="text-align:center;font-size:1.2rem">準備</h2>
+<div style="font-size:3rem;font-weight:900;color:#10b981;margin:1rem 0" id="timer">-</div>
+<div style="color:#94a3b8;font-size:.85rem;margin-bottom:1rem" id="stretch-desc">ストレッチメニューをスタートしよう</div>
+<div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
+  <button class="btn" onclick="startRoutine()">▶ スタート</button>
+  <button class="btn" style="background:#374151;color:#fff" onclick="stopRoutine()">⏹ 停止</button>
+</div>
+<div style="margin-top:1rem;color:#94a3b8;font-size:.8rem" id="progress"></div>
+</div></main>
+<script>
+const stretches=[
+  {name:"首回し",emoji:"🔄",sec:30,desc:"首をゆっくり左右に回す。肩コリに効果的"},
+  {name:"肩甲骨ストレッチ",emoji:"🦅",sec:40,desc:"腕を後ろに引き、肩甲骨を寄せる"},
+  {name:"胸のストレッチ",emoji:"💪",sec:30,desc:"手を後ろで組んで胸を張る"},
+  {name:"体側伸ばし",emoji:"🙆",sec:40,desc:"片手を上げて反対側に体を倒す"},
+  {name:"背中丸め",emoji:"🐱",sec:30,desc:"背中を丸めて脊椎を伸ばす"},
+  {name:"太もも前面",emoji:"🦵",sec:40,desc:"片脚を後ろに曲げて大腿前面を伸ばす"},
+  {name:"ふくらはぎ",emoji:"🦶",sec:30,desc:"壁に手をつきかかとを床につけて伸ばす"},
+  {name:"最終リラックス",emoji:"😌",sec:60,desc:"深呼吸しながら全身をリラックス"},
+];
+let running=false,interval=null,si=0,remain=0;
+function startRoutine(){
+  if(running)return;running=true;si=0;remain=stretches[0].sec;showCurrent();
+  interval=setInterval(()=>{
+    remain--;
+    document.getElementById("timer").textContent=remain+"s";
+    if(remain<=0){si++;if(si>=stretches.length){clearInterval(interval);running=false;document.getElementById("stretch-name").textContent="完了！";document.getElementById("stretch-emoji").textContent="🎉";document.getElementById("timer").textContent="👏";document.getElementById("stretch-desc").textContent="お疲れ様でした！";return;}remain=stretches[si].sec;showCurrent();}
+  },1000);
+}
+function showCurrent(){
+  const s=stretches[si];
+  document.getElementById("stretch-name").textContent=s.name;
+  document.getElementById("stretch-emoji").textContent=s.emoji;
+  document.getElementById("stretch-desc").textContent=s.desc;
+  document.getElementById("timer").textContent=s.sec+"s";
+  document.getElementById("progress").textContent=(si+1)+"/"+stretches.length;
+}
+function stopRoutine(){clearInterval(interval);running=false;si=0;document.getElementById("stretch-name").textContent="準備";document.getElementById("timer").textContent="-";document.getElementById("progress").textContent="";}</script>
+</body></html>
